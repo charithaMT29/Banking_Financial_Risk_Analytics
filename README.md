@@ -1,83 +1,188 @@
-# Banking & Financial Risk Analytics — Part 2
+# Banking & Financial Risk Analytics Platform
 
-Part 2 extends the user's Part 1 capstone with an interactive Streamlit application, Python financial analysis, local Ollama/Qwen explanations, financial Q&A, and downloadable Word/Excel reports.
+An end-to-end banking analytics and AI-powered reporting platform designed to analyze loan performance, identify financial risks, monitor overdue repayments, and generate intelligent business reports.
 
-## How Part 2 connects to Part 1
+This project combines **Python, Excel, Power BI, and Generative AI** to transform banking data into meaningful business insights.
 
-Upload **`Banking_Risk_Analysis_Final.xlsx`** from Part 1 (`Excel/Banking_Risk_Analysis_Final.xlsx`). Part 2 reads the same four source tables and prefers the cleaned tables created by Part 1:
+---
 
-- `Customer Cleaning`
-- `Loan Cleaning`
-- `Repayment History Cleaning`
-- `Branch Cleaning`
+## Project Overview
 
-It also verifies the presence of the four original source sheets. It does not generate a new dataset or change Part 1.
+The platform is divided into two integrated parts:
 
-## Financial calculation rules
+### Part 1: Banking Data Analytics
 
-- 500 customers and 700 applications are read from Part 1.
-- The approved portfolio contains 474 loans; repayment history is for approved loans only.
-- Loan portfolio KPIs use **approved loans**, not all applications.
-- Collection rate is calculated only on repayments due on or before **31-Dec-2025**. Future-due `Pending` instalments are excluded.
-- Outstanding amount is taken from Part 1's cleaned `Outstanding Amount` field and represents unpaid instalment balances, not the unpaid principal of the loan.
-- An overdue loan is an approved loan with a positive outstanding balance across due instalments.
-- Risk categories and date-review labels are retained from Part 1. `Review Date` is displayed as `Review Required` where applicable.
-- AI generates qualitative explanations. Numeric KPIs and summary tables are calculated by Python; AI is instructed not to invent financial figures or make automatic credit decisions.
+The first part focuses on data generation, cleaning, transformation, financial risk analysis, and interactive business intelligence.
 
-## Setup (Windows PowerShell)
+**Key Features:**
+- Generate and process banking loan datasets.
+- Analyze personal, home, and vehicle loans.
+- Identify overdue payments and missed EMIs.
+- Calculate outstanding loan balances.
+- Analyze repayment patterns and loan performance.
+- Evaluate branch-wise and city-wise performance.
+- Generate cleaned Excel workbooks.
+- Build interactive Power BI dashboards.
+- Identify high-risk loans and financial trends.
 
-Open PowerShell in this Part 2 folder:
+**Technologies:**
+- Python
+- Pandas
+- NumPy
+- Excel
+- Power BI
+
+### Part 2: AI-Powered Report Generator
+
+The second part introduces an AI-powered reporting application that converts banking analytics into structured and meaningful reports.
+
+**Key Features:**
+- Analyze banking and financial risk information.
+- Generate AI-assisted business reports.
+- Present important financial findings.
+- Identify risk indicators and business insights.
+- Validate report inputs and outputs.
+- Build structured reports for decision-making.
+- Provide a user-friendly reporting interface.
+
+**Technologies:**
+- Python
+- Generative AI / LLM integration
+- Data Analysis
+- Report Generation
+- Streamlit (if used by the application)
+
+---
+
+## Project Structure
+
+```text
+Banking-Financial-Risk-Analytics/
+│
+├── Part 1 Data_Analytics/
+│   ├── Documentation/
+│   ├── Excel/
+│   ├── PowerBI/
+│   └── Python/
+│       ├── generate_banking_data.py
+│       ├── build_final_workbook.py
+│       └── requirements.txt
+│
+├── Part 2 AI Report Generator/
+│   ├── Documentation/
+│   ├── sample_reports/
+│   ├── tests/
+│   ├── ai_report.py
+│   ├── analysis.py
+│   ├── app.py
+│   ├── report_builder.py
+│   ├── validation.py
+│   ├── requirements.txt
+│   └── run_app.bat
+│
+├── .gitignore
+└── README.md
+```
+
+---
+
+## Project Objectives
+
+1. Understand banking loan performance through data analytics.
+2. Identify overdue repayments and potential financial risks.
+3. Analyze loan balances, EMI payments, and repayment behavior.
+4. Compare financial performance across branches and cities.
+5. Develop interactive dashboards for business monitoring.
+6. Use Generative AI to assist in creating structured financial reports.
+7. Support better financial decision-making through data-driven insights.
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10 or above
+- Microsoft Excel
+- Power BI Desktop
+- Visual Studio Code
+- Git
+
+### Part 1: Data Analytics
+
+Navigate to:
 
 ```powershell
-py -3.12 -m venv .venv
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
+cd "Part 1 Data_Analytics/Python"
+```
+
+Install dependencies:
+
+```powershell
 pip install -r requirements.txt
 ```
 
-If Python 3.12 is not installed, use the Python version that is already working with your Part 1 environment.
-
-## Run the application
+Generate banking data:
 
 ```powershell
-streamlit run app.py
+python generate_banking_data.py
 ```
 
-In the browser:
-1. Open **Upload Data**.
-2. Upload `Banking_Risk_Analysis_Final.xlsx` from Part 1.
-3. Check the workbook summary and validation messages.
-4. Click **Calculate Financial Results**.
-5. Explore Financial Overview, Loan Analysis, Branch Analysis, Risk Analysis, AI Insights, AI Financial Q&A, and Generate Reports.
-
-## Enable local AI (optional)
-
-The application uses Ollama at `http://localhost:11434` with model `qwen2.5:3b`, matching the Part 1 environment context. Start Ollama and ensure the model is available:
+Build the final workbook:
 
 ```powershell
-ollama pull qwen2.5:3b
-ollama run qwen2.5:3b
+python build_final_workbook.py
 ```
 
-Python analysis, dashboards, and report generation work without Ollama. Only AI narrative/recommendation/Q&A features require the local model. If Ollama is unavailable, the app displays an error rather than pretending AI ran.
+Open the generated Excel workbook and use the Power BI project files to explore the dashboards.
 
-## Tests
+### Part 2: AI Report Generator
+
+Navigate to:
 
 ```powershell
-python -m pytest -q
+cd "Part 2 AI Report Generator"
 ```
 
-## Project structure
+Install dependencies:
 
-- `app.py` — Streamlit user interface and navigation
-- `validation.py` — Part 1 workbook and sheet validation
-- `analysis.py` — KPI, branch, category, monthly, repayment-risk summaries and factual insights
-- `ai_report.py` — Ollama/Qwen report generation, recommendations and financial Q&A
-- `report_builder.py` — Word report generation
-- `tests/` — automated tests for Part 1 integration and calculations
-- `Documentation/` — setup, architecture, calculation rules, testing and limitations
+```powershell
+pip install -r requirements.txt
+```
 
-## Important limitation
+Run the application using:
 
-This is a synthetic educational dataset and a decision-support demonstration. Risk flags identify records for review; they do not prove that a borrower will default. The app must not automatically approve or reject loans.
+```powershell
+python app.py
+```
+
+Alternatively, use:
+
+```powershell
+run_app.bat
+```
+
+---
+
+## Expected Outcomes
+
+- Better understanding of banking loan performance.
+- Identification of overdue and high-risk loans.
+- Improved visibility into repayment patterns.
+- Branch-level and city-level financial insights.
+- Automated and AI-assisted report generation.
+- Data-driven support for financial risk management.
+
+---
+
+## Conclusion
+
+The Banking & Financial Risk Analytics Platform demonstrates how traditional data analytics and modern Generative AI technologies can work together to solve practical banking challenges.
+
+By integrating Python-based analytics, Excel reporting, Power BI visualization, and AI-powered report generation, the project provides an end-to-end approach to financial risk analysis and business intelligence.
+
+---
+
+**Project:** Banking & Financial Risk Analytics Platform  
+**Domain:** Banking and Financial Services  
+**Tools:** Python | Excel | Power BI | Generative AI | GitHub
